@@ -8,7 +8,7 @@ All the original api functions are still suppoed as part of the new api.
 
 ## Overview
 ### Properties
-* [MCM_QUEST](#MCM_QUEST)
+* [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
@@ -19,7 +19,7 @@ All the original api functions are still suppoed as part of the new api.
 * [SetSplashScreen](#SetSplashScreen)
 
 ## Properties
-#### <a id="MCM_QUEST"></a> `quest property MCM_QUEST hidden`
+#### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST hidden`
 Grab the owning quest of the main mcm script. \
 Note: This is identical to "UNSAFE_RAW_MCM as quest"
 
