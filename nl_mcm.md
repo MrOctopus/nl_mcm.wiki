@@ -18,6 +18,7 @@
 * [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetMenuDialog](#SetMenuDialog)
+* [SetModName](#SetModName)
 * [SetSliderDialog](#SetSliderDialog)
 * [SetSplashScreen](#SetSplashScreen)
 * [_RegisterModule](#_RegisterModule)
@@ -40,15 +41,14 @@ Path to local mod settings folder
 
 ## Functions
 #### <a id="AddParagraph"></a> `function AddParagraph(string text, string begin_format = "", string end_format = "", int flags = 0x01)`
-A convenience function to add a paragraph of text to the mcm page.
-Text splitting occurs when the [max line length](#LINE_LENGTH) is reached,
-or when a newline character (\n) is encountered.
+A convenience function to add a paragraph of text to the mcm page. \
+Text splitting occurs when the [max line length](#LINE_LENGTH) is reached, or when a newline character (\n) is encountered.
 
 ##### Params:
 * text - The text to add as a paragraph to the page
-* begin_format - The format string to append at the start of each paragraph line.
+* begin_format - The format string to append at the start of each paragraph line. \
 Can be used to for example add html coloring to the paragraph text
-* end_format - The format string to append at the end of each paragraph line.
+* end_format - The format string to append at the end of each paragraph line. \
 Can be used to for example add html coloring to the paragraph text
 * flags - The default flag of the added text options
 ***
@@ -85,12 +85,9 @@ JObjects loaded from the given file.
 Error code
 ***
 #### <a id="RefreshPages"></a> `function RefreshPages()`
-Refreshes the mod's mcm pages. Useful for situations
-where new pages/modules have been registered whilst
-the player is still in the mod's mcm menu. Thus requiring
-the page list to be reset.
-
-##### Usage:
+Refreshes the mod's mcm pages. \
+Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu. \
+Thus requiring the page list to be reset. \
 Use it when you need to refresh the mcm flash page list
 ***
 #### <a id="SaveMCMToPreset"></a> `int function SaveMCMToPreset(string preset_name)`
@@ -110,6 +107,15 @@ A convenience function to set all of the menu data using only 1 function.
 * options - The array containig the options for the menu
 * start_i - The start selection/index of the menu
 * default_i - The default selection/index for the menu
+***
+#### <a id="SetModName"></a> `int function SetModName(string name)`
+Set the mod page name. Can only be used before the MCM has been initialized.
+
+##### Params:
+* name - The mod's name
+
+##### Return:
+Error Code
 ***
 #### <a id="SetSliderDialog"></a> `function SetSliderDialog(float value, float range_start, float range_end, float interval, float default)`
 A convenience function to set all of the slider data using only 1 function.

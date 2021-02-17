@@ -12,6 +12,7 @@ All the original api functions are still suppoed as part of the new api.
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
+* [AddParagraph](#AddParagraph)
 * [RefreshPages](#RefreshPages)
 * [SetMenuDialog](#SetMenuDialog)
 * [SetModName](#SetModName)
@@ -37,16 +38,31 @@ The nl_mcm script
 ***
 
 ## Functions
-#### <a id="RefreshPages"></a> `function RefreshPages()`
-Refresh the MCM page list.
-***
-#### <a id="SetMenuDialog"></a> `function SetMenuDialog(string[] options, int start_i, int default_i = 0)`
-A handy function to set all of the MenuDialog parameters in one go.
+#### <a id="AddParagraph"></a> `function AddParagraph(string text, string begin_format = "", string end_format = "", int flags = 0x01)`
+A convenience function to add a paragraph of text to the mcm page. \
+Text splitting occurs when the [max line length](#LINE_LENGTH) is reached,or when a newline character (\n) is encountered.
 
 ##### Params:
-* options - A string array with all the options
-* start_i - The start index
-* default_i - The default index
+* text - The text to add as a paragraph to the page
+* begin_format - The format string to append at the start of each paragraph line. \
+Can be used to for example add html coloring to the paragraph text
+* end_format - The format string to append at the end of each paragraph line. \
+Can be used to for example add html coloring to the paragraph text
+* flags - The default flag of the added text options
+***
+#### <a id="RefreshPages"></a> `function RefreshPages()`
+Refreshes the mod's mcm pages. \
+Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu. \
+Thus requiring the page list to be reset. \
+Use it when you need to refresh the mcm flash page list
+***
+#### <a id="SetMenuDialog"></a> `function SetMenuDialog(string[] options, int start_i, int default_i = 0)`
+A convenience function to set all of the menu data using only 1 function.
+
+##### Params:
+* options - The array containig the options for the menu
+* start_i - The start selection/index of the menu
+* default_i - The default selection/index for the menu
 ***
 #### <a id="SetModName"></a> `int function SetModName(string name)`
 Set the mod page name. Can only be used before the MCM has been initialized.
@@ -58,20 +74,20 @@ Set the mod page name. Can only be used before the MCM has been initialized.
 Error Code
 ***
 #### <a id="SetSliderDialog"></a> `function SetSliderDialog(float value, float range_start, float range_end, float interval, float default)`
-A handy function to set all of the SliderDialog parameters in one go.
+A convenience function to set all of the slider data using only 1 function.
 
 ##### Params:
-* value - The current slider value
-* range_start - The start range of the slider
-* range_end - The end range of the slider
-* interval - The interval at which the slider will increase
-* default - The default value
+* value - The value the slider is set at
+* range_start - The start value of the slider
+* range_end - The end value of the slider
+* interval - The interval at which increments/decrements are done to the value
+* default - The default value of the slider
 ***
 #### <a id="SetSplashScreen"></a> `function SetSplashScreen(string path, float x = 0.0, float y = 0.0)`
-Set the default MCM SplashScreen.
+Set a splash screen to use for the "" page of the mcm menu.
 
 ##### Params:
-* path - The path to the splash image that will be displayed
-* x - The x offset
-* x - The y offset
+* path - File path of the splash screen
+* x - The x position of the splash screen
+* y - The y position of the splash screen
 ***
