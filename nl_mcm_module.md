@@ -4,7 +4,7 @@
 ### Version: 1.0.0
 This documents the new API functions in nl_mcm. \
 For the original MCM Api, view [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
-All the original api functions are still suppoed as part of the new api.
+Only the original STATE api functions are still supported as part of the new api.
 
 ## Overview
 ### Properties
