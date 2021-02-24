@@ -6,6 +6,7 @@
 
 ## Overview
 ### Properties
+* [COMMON_STORE](#COMMON_STORE)
 * [LINE_LENGTH](#LINE_LENGTH)
 * [MCM_EXT](#MCM_EXT)
 * [MCM_PATH_SETTINGS](#MCM_PATH_SETTINGS)
@@ -25,6 +26,17 @@
 * [_UnregisterModule](#_UnregisterModule)
 
 ## Properties
+#### <a id="COMMON_STORE"></a> `string property COMMON_STORE`
+A string common storage usable by all mod pages. \
+Useful to know: The string type is able to store all other types
+
+
+##### Get:
+The common storage
+
+##### Set:
+store - The new string to update the common store to
+***
 #### <a id="LINE_LENGTH"></a> `int property LINE_LENGTH = 47 autoreadonly`
 Max line length for a mcm column
 ***

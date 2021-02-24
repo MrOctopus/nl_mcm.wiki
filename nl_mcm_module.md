@@ -8,6 +8,7 @@ Only the original STATE api functions are still supported as part of the new api
 
 ## Overview
 ### Properties
+* [COMMON_STORE](#COMMON_STORE)
 * [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
@@ -20,7 +21,18 @@ Only the original STATE api functions are still supported as part of the new api
 * [SetSplashScreen](#SetSplashScreen)
 
 ## Properties
-#### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST hidden`
+#### <a id="COMMON_STORE"></a> `string property COMMON_STORE`
+A string common storage usable by all mod pages. \
+Useful to know: The string type is able to store all other types
+
+
+##### Get:
+The common storage
+
+##### Set:
+store - The new string to update the common store to
+***
+#### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
 Grab the owning quest of the main mcm script. \
 Note: This is identical to "UNSAFE_RAW_MCM as quest"
 
@@ -28,7 +40,7 @@ Note: This is identical to "UNSAFE_RAW_MCM as quest"
 ##### Get:
 The nl_mcm quest
 ***
-#### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM hidden`
+#### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM`
 Grab the pointer to the main mcm script. \
 Note: You can speed up your script by using this, but you better know what you are doing.
 
