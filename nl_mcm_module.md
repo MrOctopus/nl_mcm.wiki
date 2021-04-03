@@ -23,7 +23,8 @@ Only the original STATE api functions are still supported as part of the new api
 ## Properties
 #### <a id="COMMON_STORE"></a> `string property COMMON_STORE`
 A string common storage usable by all mod pages. \
-Useful to know: The string type is able to store all other types
+Useful to know: The string type is able to store all other types \
+NOT SAFE TO USE ATM
 
 
 ##### Get:
@@ -34,7 +35,7 @@ store - The new string to update the common store to
 ***
 #### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
 Grab the owning quest of the main mcm script. \
-Note: This is identical to "UNSAFE_RAW_MCM as quest"
+This is identical to casting "UNSAFE_RAW_MCM as quest".
 
 
 ##### Get:

@@ -8,7 +8,6 @@
 ### Properties
 * [COMMON_STORE](#COMMON_STORE)
 * [LINE_LENGTH](#LINE_LENGTH)
-* [MCM_EXT](#MCM_EXT)
 * [MCM_PATH_SETTINGS](#MCM_PATH_SETTINGS)
 
 ### Functions
@@ -28,7 +27,8 @@
 ## Properties
 #### <a id="COMMON_STORE"></a> `string property COMMON_STORE`
 A string common storage usable by all mod pages. \
-Useful to know: The string type is able to store all other types
+Useful to know: The string type is able to store all other types \
+NOT SAFE TO USE ATM
 
 
 ##### Get:
@@ -39,9 +39,6 @@ store - The new string to update the common store to
 ***
 #### <a id="LINE_LENGTH"></a> `int property LINE_LENGTH = 47 autoreadonly`
 Max line length for a mcm column
-***
-#### <a id="MCM_EXT"></a> `string property MCM_EXT = ".nlset" autoreadonly`
-Standard setting extension
 ***
 #### <a id="MCM_PATH_SETTINGS"></a> `string property MCM_PATH_SETTINGS`
 Concats the standard file path and mod name.
@@ -100,8 +97,7 @@ Thus requiring the page list to be reset. \
 Use it when you need to refresh the mcm flash page list
 ***
 #### <a id="SaveMCMToPreset"></a> `int function SaveMCMToPreset(string preset_path)`
-Calls the local SaveData function on all module scripts, storing the
-resulting JObjects under the given file name.
+Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
 
 ##### Params:
 * preset_path - The path to the preset to store the settings under
@@ -145,8 +141,8 @@ Set a splash screen to use for the "" page of the mcm menu.
 * y - The y position of the splash screen
 ***
 #### <a id="_RegisterModule"></a> `int function _RegisterModule(nl_mcm_module module, string page_name, int z)`
-Internal register module function. Please opt for using the official
-api in the nl_mcm_module script instead.
+Internal register module function. \
+Please opt for using the official api in the nl_mcm_module script instead.
 
 ##### Params:
 * module - Reference pointer to a module script
@@ -157,8 +153,8 @@ api in the nl_mcm_module script instead.
 Error code
 ***
 #### <a id="_UnregisterModule"></a> `int function _UnregisterModule(string page_name)`
-Internal unregister module function. Please opt for using the official
-api in the nl_mcm_module script instead.
+Internal unregister module function. \
+Please opt for using the official api in the nl_mcm_module script instead.
 
 ##### Params:
 * page_name - The page name of the module we want to unregister
