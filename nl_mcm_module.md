@@ -68,6 +68,9 @@ Use it when you need to refresh the mcm flash page list
 #### <a id="SetCommonStore"></a> `function SetCommonStore(string new_value)`
 Set the shared common store string. \
 NOTE: This will always unlock the common store
+
+##### Params:
+* new_value - The new string
 ***
 #### <a id="SetMenuDialog"></a> `function SetMenuDialog(string[] options, int start_i, int default_i = 0)`
 A convenience function to set all of the menu data using only 1 function.
