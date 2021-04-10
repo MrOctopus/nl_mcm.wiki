@@ -13,8 +13,13 @@ Only the original STATE api functions are still supported as part of the new api
 
 ### Functions
 * [AddParagraph](#AddParagraph)
+* [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
+* [ExitMCM](#ExitMCM)
 * [GetCommonStore](#GetCommonStore)
+* [GetMCMSavedPresets](#GetMCMSavedPresets)
+* [LoadMCMFromPreset](#LoadMCMFromPreset)
 * [RefreshPages](#RefreshPages)
+* [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
 * [SetMenuDialog](#SetMenuDialog)
 * [SetModName](#SetModName)
@@ -42,7 +47,7 @@ The nl_mcm script
 ## Functions
 #### <a id="AddParagraph"></a> `function AddParagraph(string text, string begin_format = "", string end_format = "", int flags = 0x01)`
 A convenience function to add a paragraph of text to the mcm page. \
-Text splitting occurs when the [max line length](#LINE_LENGTH) is reached,or when a newline character (\n) is encountered.
+Text splitting occurs when the max line length is reached,or when a newline character (\n) is encountered.
 
 ##### Params:
 * text - The text to add as a paragraph to the page
@@ -52,18 +57,64 @@ Can be used to for example add html coloring to the paragraph text
 Can be used to for example add html coloring to the paragraph text
 * flags - The default flag of the added text options
 ***
+#### <a id="DeleteMCMSavedPreset"></a> `int function DeleteMCMSavedPreset(string preset_path)`
+Delete a given preset from the settings folder.
+
+##### Params:
+* preset_path - The path to the preset to delete
+
+##### Return:
+Error code
+***
+#### <a id="ExitMCM"></a> `function ExitMCM(bool fully = false)`
+Exits the current MCM.
+
+##### Params:
+* fully - If set to true, it will exit the quest journal too
+***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
 NOTE: Always lock the storage if you are planning on using SetCommonStore afterwards.
 
 ##### Params:
 * lock - If the shared common store should lock changes from other pages
+
+##### Return:
+The common store string
+***
+#### <a id="GetMCMSavedPresets"></a> `int function GetMCMSavedPresets(string[] none_array, string default, string dir_path = ".")`
+Get an array containing the name of all saved presets.
+
+##### Params:
+* presets - An empty/none list to store the results in
+* default - A default string to fill the list with. Used to create a "fake exit" button for mcm menus
+* dir_path - The directory path of the presets. Defaults to current mcm menu directory
+
+##### Return:
+Error code
+***
+#### <a id="LoadMCMFromPreset"></a> `int function LoadMCMFromPreset(string preset_path)`
+Calls the local LoadData function on all module scripts, using the JObjects loaded from the given file.
+
+##### Params:
+* preset_path - The path to the preset to load settings from
+
+##### Return:
+Error code
 ***
 #### <a id="RefreshPages"></a> `function RefreshPages()`
 Refreshes the mod's mcm pages. \
-Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu. \
-Thus requiring the page list to be reset. \
-Use it when you need to refresh the mcm flash page list
+Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu, \
+which will require the page list to be refreshed.
+***
+#### <a id="SaveMCMToPreset"></a> `int function SaveMCMToPreset(string preset_path)`
+Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
+
+##### Params:
+* preset_path - The path to the preset to store the settings under
+
+##### Return:
+Error code
 ***
 #### <a id="SetCommonStore"></a> `function SetCommonStore(string new_value)`
 Set the shared common store string. \
