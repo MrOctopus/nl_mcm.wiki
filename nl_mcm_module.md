@@ -8,6 +8,9 @@ Only the original STATE api functions are still supported as part of the new api
 
 ## Overview
 ### Properties
+* [CURRENT_FONT](#CURRENT_FONT)
+* [FONT_DEFAULT](#FONT_DEFAULT)
+* [FONT_PAPER](#FONT_PAPER)
 * [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
@@ -21,12 +24,26 @@ Only the original STATE api functions are still supported as part of the new api
 * [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
+* [SetFont](#SetFont)
 * [SetMenuDialog](#SetMenuDialog)
 * [SetModName](#SetModName)
 * [SetSliderDialog](#SetSliderDialog)
 * [SetSplashScreen](#SetSplashScreen)
 
 ## Properties
+#### <a id="CURRENT_FONT"></a> `int property CURRENT_FONT`
+Get the current font.
+
+
+##### Get:
+Current font
+***
+#### <a id="FONT_DEFAULT"></a> `int property FONT_DEFAULT = 0x00 autoreadonly`
+ Default font color 
+***
+#### <a id="FONT_PAPER"></a> `int property FONT_PAPER = 0x01 autoreadonly`
+ Paper font color 
+***
 #### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
 Grab the owning quest of the main mcm script. \
 This is identical to casting "UNSAFE_RAW_MCM as quest".
@@ -122,6 +139,13 @@ NOTE: This will always unlock the common store
 
 ##### Params:
 * new_value - The new string
+***
+#### <a id="SetFont"></a> `function SetFont(int font = 0x00)`
+Set font color. \
+See: [Default Color](#FONT_DEFAULT) and [Paper Color](#FONT_PAPER).
+
+##### Params:
+* font - The new font color
 ***
 #### <a id="SetMenuDialog"></a> `function SetMenuDialog(string[] options, int start_i, int default_i = 0)`
 A convenience function to set all of the menu data using only 1 function.
