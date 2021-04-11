@@ -62,16 +62,14 @@ The nl_mcm script
 ***
 
 ## Functions
-#### <a id="AddParagraph"></a> `function AddParagraph(string text, string begin_format = "", string end_format = "", int flags = 0x01)`
+#### <a id="AddParagraph"></a> `function AddParagraph(string text, string format = "", int flags = 0x01)`
 A convenience function to add a paragraph of text to the mcm page. \
-Text splitting occurs when the max line length is reached,or when a newline character (\n) is encountered.
+Text splitting occurs when the max line length is reached,or when a newline character (\n) is encountered. \
+NOTE: You need to use the format parameter for fonts
 
 ##### Params:
 * text - The text to add as a paragraph to the page
-* begin_format - The format string to append at the start of each paragraph line. \
-Can be used to for example add html coloring to the paragraph text
-* end_format - The format string to append at the end of each paragraph line. \
-Can be used to for example add html coloring to the paragraph text
+* format - The format/font to wrap the text in.
 * flags - The default flag of the added text options
 ***
 #### <a id="DeleteMCMSavedPreset"></a> `int function DeleteMCMSavedPreset(string preset_path)`
