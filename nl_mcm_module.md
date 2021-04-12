@@ -153,14 +153,11 @@ A convenience function to set all of the menu data using only 1 function.
 * start_i - The start selection/index of the menu
 * default_i - The default selection/index for the menu
 ***
-#### <a id="SetModName"></a> `int function SetModName(string name)`
+#### <a id="SetModName"></a> `function SetModName(string name)`
 Set the mod page name. Can only be used before the MCM has been initialized.
 
 ##### Params:
 * name - The mod's name
-
-##### Return:
-Error Code
 ***
 #### <a id="SetSliderDialog"></a> `function SetSliderDialog(float value, float range_start, float range_end, float interval, float default)`
 A convenience function to set all of the slider data using only 1 function.
