@@ -11,6 +11,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [CURRENT_FONT](#CURRENT_FONT)
 * [FONT_DEFAULT](#FONT_DEFAULT)
 * [FONT_PAPER](#FONT_PAPER)
+* [MCM_ID](#MCM_ID)
 * [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
@@ -44,6 +45,13 @@ Current font
 #### <a id="FONT_PAPER"></a> `int property FONT_PAPER = 0x01 autoreadonly`
  Paper font color 
 ***
+#### <a id="MCM_ID"></a> `int property MCM_ID`
+Retrieve's the mcm's mod id
+
+
+##### Get:
+Mcm id
+***
 #### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
 Grab the owning quest of the main mcm script. \
 This is identical to casting "UNSAFE_RAW_MCM as quest".
@@ -72,14 +80,11 @@ NOTE: You need to use the format parameter for fonts
 * format - The format/font to wrap the text in.
 * flags - The default flag of the added text options
 ***
-#### <a id="DeleteMCMSavedPreset"></a> `int function DeleteMCMSavedPreset(string preset_path)`
+#### <a id="DeleteMCMSavedPreset"></a> `function DeleteMCMSavedPreset(string preset_path)`
 Delete a given preset from the settings folder.
 
 ##### Params:
 * preset_path - The path to the preset to delete
-
-##### Return:
-Error code
 ***
 #### <a id="ExitMCM"></a> `function ExitMCM(bool fully = false)`
 Exits the current MCM.
@@ -97,39 +102,32 @@ NOTE: Always lock the storage if you are planning on using SetCommonStore afterw
 ##### Return:
 The common store string
 ***
-#### <a id="GetMCMSavedPresets"></a> `int function GetMCMSavedPresets(string[] none_array, string default, string dir_path = ".")`
+#### <a id="GetMCMSavedPresets"></a> `string[] function GetMCMSavedPresets(string default, string dir_path = ".")`
 Get an array containing the name of all saved presets.
 
 ##### Params:
-* presets - An empty/none list to store the results in
 * default - A default string to fill the list with. Used to create a "fake exit" button for mcm menus
 * dir_path - The directory path of the presets. Defaults to current mcm menu directory
 
 ##### Return:
-Error code
+Saved preset names at given path
 ***
-#### <a id="LoadMCMFromPreset"></a> `int function LoadMCMFromPreset(string preset_path)`
+#### <a id="LoadMCMFromPreset"></a> `function LoadMCMFromPreset(string preset_path)`
 Calls the local LoadData function on all module scripts, using the JObjects loaded from the given file.
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
-
-##### Return:
-Error code
 ***
 #### <a id="RefreshPages"></a> `function RefreshPages()`
 Refreshes the mod's mcm pages. \
 Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu, \
 which will require the page list to be refreshed.
 ***
-#### <a id="SaveMCMToPreset"></a> `int function SaveMCMToPreset(string preset_path)`
+#### <a id="SaveMCMToPreset"></a> `function SaveMCMToPreset(string preset_path)`
 Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
 
 ##### Params:
 * preset_path - The path to the preset to store the settings under
-
-##### Return:
-Error code
 ***
 #### <a id="SetCommonStore"></a> `function SetCommonStore(string new_value)`
 Set the shared common store string. \
@@ -159,7 +157,7 @@ Set the mod page name. Can only be used before the MCM has been initialized.
 ##### Params:
 * name - The mod's name
 ***
-#### <a id="SetSliderDialog"></a> `function SetSliderDialog(float value, float range_start, float range_end, float interval, float default)`
+#### <a id="SetSliderDialog"></a> `function SetSliderDialog(float value, float range_start, float range_end, float interval, float default = 0.0)`
 A convenience function to set all of the slider data using only 1 function.
 
 ##### Params:
