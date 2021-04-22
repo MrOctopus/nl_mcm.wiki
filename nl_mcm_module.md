@@ -46,7 +46,8 @@ Current font
  Paper font color 
 ***
 #### <a id="MCM_ID"></a> `int property MCM_ID`
-Retrieve's the mcm's mod id
+Retrieve's the mcm's mod id. \
+Note: Don't cache this, as it might change on gamereloads.
 
 
 ##### Get:
