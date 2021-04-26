@@ -17,11 +17,12 @@ Only the original STATE api functions are still supported as part of the new api
 
 ### Functions
 * [AddParagraph](#AddParagraph)
+* [CloseMCM](#CloseMCM)
 * [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
-* [ExitMCM](#ExitMCM)
 * [GetCommonStore](#GetCommonStore)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
+* [OpenMCM](#OpenMCM)
 * [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
@@ -81,17 +82,17 @@ NOTE: You need to use the format parameter for fonts
 * format - The format/font to wrap the text in.
 * flags - The default flag of the added text options
 ***
+#### <a id="CloseMCM"></a> `int function CloseMCM(bool close_journal = false)`
+Close the current MCM.
+
+##### Params:
+* close_journal - If set to true, it will close the quest journal too
+***
 #### <a id="DeleteMCMSavedPreset"></a> `function DeleteMCMSavedPreset(string preset_path)`
 Delete a given preset from the settings folder.
 
 ##### Params:
 * preset_path - The path to the preset to delete
-***
-#### <a id="ExitMCM"></a> `function ExitMCM(bool fully = false)`
-Exits the current MCM.
-
-##### Params:
-* fully - If set to true, it will exit the quest journal too
 ***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
@@ -118,6 +119,14 @@ Calls the local LoadData function on all module scripts, using the JObjects load
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
+***
+#### <a id="OpenMCM"></a> `int function OpenMCM(bool skip_journal_check = false)`
+Opens the MCM menu directly if the journal menu is already open. \
+Note: See nl_curios_mcm_core for a demonstration.
+
+##### Params:
+* skip_journal_check - If set to true, this will skip the IsJournalOpen check. \
+this should only be used if you're sure it's already open (e.g inside an OnOpenMenu event)
 ***
 #### <a id="RefreshPages"></a> `function RefreshPages()`
 Refreshes the mod's mcm pages. \
