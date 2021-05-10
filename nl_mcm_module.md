@@ -12,6 +12,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [FONT_DEFAULT](#FONT_DEFAULT)
 * [FONT_PAPER](#FONT_PAPER)
 * [MCM_ID](#MCM_ID)
+* [MCM_QUICK_HOTKEY](#MCM_QUICK_HOTKEY)
 * [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
@@ -22,7 +23,6 @@ Only the original STATE api functions are still supported as part of the new api
 * [GetCommonStore](#GetCommonStore)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
-* [OpenMCM](#OpenMCM)
 * [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
@@ -54,6 +54,17 @@ Note: Don't cache this, as it might change on gamereloads.
 ##### Get:
 Mcm id
 ***
+#### <a id="MCM_QUICK_HOTKEY"></a> `int property MCM_QUICK_HOTKEY`
+If this hotkey is set, it allows the user to immediately open or close the mcm menu \
+by pressing the defined hotkey.
+
+
+##### Get:
+Get the current quickhotkey for the mcm
+
+##### Set:
+Set the new quickhotkey for the mcm
+***
 #### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
 Grab the owning quest of the main mcm script. \
 This is identical to casting "UNSAFE_RAW_MCM as quest".
@@ -82,7 +93,7 @@ NOTE: You need to use the format parameter for fonts
 * format - The format/font to wrap the text in.
 * flags - The default flag of the added text options
 ***
-#### <a id="CloseMCM"></a> `int function CloseMCM(bool close_journal = false)`
+#### <a id="CloseMCM"></a> `function CloseMCM(bool close_journal = false)`
 Close the current MCM.
 
 ##### Params:
@@ -119,14 +130,6 @@ Calls the local LoadData function on all module scripts, using the JObjects load
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
-***
-#### <a id="OpenMCM"></a> `int function OpenMCM(bool skip_journal_check = false)`
-Opens the MCM menu directly if the journal menu is already open. \
-Note: See nl_curios_mcm_core for a demonstration.
-
-##### Params:
-* skip_journal_check - If set to true, this will skip the IsJournalOpen check. \
-this should only be used if you're sure it's already open (e.g inside an OnOpenMenu event)
 ***
 #### <a id="RefreshPages"></a> `function RefreshPages()`
 Refreshes the mod's mcm pages. \

@@ -6,7 +6,6 @@
 
 ## Overview
 ### Properties
-* [LINE_LENGTH](#LINE_LENGTH)
 * [MCM_PATH_SETTINGS](#MCM_PATH_SETTINGS)
 
 ### Functions
@@ -14,9 +13,6 @@
 * [_UnregisterModule](#_UnregisterModule)
 
 ## Properties
-#### <a id="LINE_LENGTH"></a> `int property LINE_LENGTH = 47 autoreadonly`
-Max line length for a mcm column
-***
 #### <a id="MCM_PATH_SETTINGS"></a> `string property MCM_PATH_SETTINGS`
 Concats the standard file path and mod name.
 
