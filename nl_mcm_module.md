@@ -12,7 +12,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [FONT_DEFAULT](#FONT_DEFAULT)
 * [FONT_PAPER](#FONT_PAPER)
 * [MCM_ID](#MCM_ID)
-* [MCM_QUICK_HOTKEY](#MCM_QUICK_HOTKEY)
+* [MCM_QuickHotkey](#MCM_QuickHotkey)
 * [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
@@ -54,7 +54,7 @@ Note: Don't cache this, as it might change on gamereloads.
 ##### Get:
 Mcm id
 ***
-#### <a id="MCM_QUICK_HOTKEY"></a> `int property MCM_QUICK_HOTKEY`
+#### <a id="MCM_QuickHotkey"></a> `int property MCM_QuickHotkey`
 If this hotkey is set, it allows the user to immediately open or close the mcm menu \
 by pressing the defined hotkey.
 
