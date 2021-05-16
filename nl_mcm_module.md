@@ -12,8 +12,8 @@ Only the original STATE api functions are still supported as part of the new api
 * [FONT_DEFAULT](#FONT_DEFAULT)
 * [FONT_PAPER](#FONT_PAPER)
 * [MCM_ID](#MCM_ID)
+* [MCM_QUEST](#MCM_QUEST)
 * [MCM_QuickHotkey](#MCM_QuickHotkey)
-* [OWNING_QUEST](#OWNING_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
@@ -22,6 +22,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
 * [GetCommonStore](#GetCommonStore)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
+* [GoToPage](#GoToPage)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
 * [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
@@ -54,6 +55,14 @@ Note: Don't cache this, as it might change on gamereloads.
 ##### Get:
 Mcm id
 ***
+#### <a id="MCM_QUEST"></a> `quest property MCM_QUEST`
+Grab the owning quest of the main mcm script. \
+This is identical to casting "UNSAFE_RAW_MCM as quest".
+
+
+##### Get:
+The nl_mcm quest
+***
 #### <a id="MCM_QuickHotkey"></a> `int property MCM_QuickHotkey`
 If this hotkey is set, it allows the user to immediately open or close the mcm menu \
 by pressing the defined hotkey.
@@ -64,14 +73,6 @@ Get the current quickhotkey for the mcm
 
 ##### Set:
 Set the new quickhotkey for the mcm
-***
-#### <a id="OWNING_QUEST"></a> `quest property OWNING_QUEST`
-Grab the owning quest of the main mcm script. \
-This is identical to casting "UNSAFE_RAW_MCM as quest".
-
-
-##### Get:
-The nl_mcm quest
 ***
 #### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM`
 Grab the pointer to the main mcm script. \
@@ -125,16 +126,25 @@ Get an array containing the name of all saved presets.
 ##### Return:
 Saved preset names at given path
 ***
+#### <a id="GoToPage"></a> `function GoToPage(string page_name)`
+Go to a given mcm page.
+
+##### Params:
+* page_name - The page to go to
+***
 #### <a id="LoadMCMFromPreset"></a> `function LoadMCMFromPreset(string preset_path)`
 Calls the local LoadData function on all module scripts, using the JObjects loaded from the given file.
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
 ***
-#### <a id="RefreshPages"></a> `function RefreshPages()`
+#### <a id="RefreshPages"></a> `function RefreshPages(bool stay = true)`
 Refreshes the mod's mcm pages. \
 Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu, \
 which will require the page list to be refreshed.
+
+##### Params:
+* stay - Should the user stay on the page
 ***
 #### <a id="SaveMCMToPreset"></a> `function SaveMCMToPreset(string preset_path)`
 Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
