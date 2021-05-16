@@ -14,6 +14,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [MCM_ID](#MCM_ID)
 * [MCM_QUEST](#MCM_QUEST)
 * [MCM_QuickHotkey](#MCM_QuickHotkey)
+* [MY_QUEST](#MY_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
@@ -73,6 +74,14 @@ Get the current quickhotkey for the mcm
 
 ##### Set:
 Set the new quickhotkey for the mcm
+***
+#### <a id="MY_QUEST"></a> `quest property MY_QUEST`
+Grab the owning quest of this script. \
+This is identical to casting "self as quest".
+
+
+##### Get:
+This quest
 ***
 #### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM`
 Grab the pointer to the main mcm script. \
