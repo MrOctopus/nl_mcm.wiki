@@ -29,6 +29,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
 * [SetFont](#SetFont)
+* [SetLandingPage](#SetLandingPage)
 * [SetMenuDialog](#SetMenuDialog)
 * [SetModName](#SetModName)
 * [SetSliderDialog](#SetSliderDialog)
@@ -174,6 +175,12 @@ See: [Default Color](#FONT_DEFAULT) and [Paper Color](#FONT_PAPER).
 
 ##### Params:
 * font - The new font color
+***
+#### <a id="SetLandingPage"></a> `function SetLandingPage(string page_name)`
+Set the MCM landing page.
+
+##### Params:
+* page_name - The landing page's name
 ***
 #### <a id="SetMenuDialog"></a> `function SetMenuDialog(string[] options, int start_i, int default_i = 0)`
 A convenience function to set all of the menu data using only 1 function.
