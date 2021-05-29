@@ -21,6 +21,13 @@ Only the original STATE api functions are still supported as part of the new api
 * [AddParagraph](#AddParagraph)
 * [CloseMCM](#CloseMCM)
 * [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
+* [FONT_CUSTOM](#FONT_CUSTOM)
+* [FONT_DANGER](#FONT_DANGER)
+* [FONT_INFO](#FONT_INFO)
+* [FONT_PRIMARY](#FONT_PRIMARY)
+* [FONT_SECONDARY](#FONT_SECONDARY)
+* [FONT_SUCCESS](#FONT_SUCCESS)
+* [FONT_WARNING](#FONT_WARNING)
 * [GetCommonStore](#GetCommonStore)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [GoToPage](#GoToPage)
@@ -115,6 +122,56 @@ Delete a given preset from the settings folder.
 
 ##### Params:
 * preset_path - The path to the preset to delete
+***
+#### <a id="FONT_CUSTOM"></a> `string function FONT_CUSTOM(string text = "", string color)`
+Wraps a string in a custom font type formatting. \
+Does not switch automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+* color - The color code, RGB format (FFFFFF)
+***
+#### <a id="FONT_DANGER"></a> `string function FONT_DANGER(string text = "")`
+Wraps a string in the FONT_DANGER type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+***
+#### <a id="FONT_INFO"></a> `string function FONT_INFO(string text = "")`
+Wraps a string in the FONT_INFO type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+***
+#### <a id="FONT_PRIMARY"></a> `string function FONT_PRIMARY(string text = "")`
+Wraps a string in the FONT_PRIMARY type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+***
+#### <a id="FONT_SECONDARY"></a> `string function FONT_SECONDARY(string text = "")`
+Wraps a string in the FONT_SECONDARY type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+***
+#### <a id="FONT_SUCCESS"></a> `string function FONT_SUCCESS(string text = "")`
+Wraps a string in the FONT_SUCCESS type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
+***
+#### <a id="FONT_WARNING"></a> `string function FONT_WARNING(string text = "")`
+Wraps a string in the FONT_WARNING type formatting. \
+Switches automatically depending on the installed UI skin.
+
+##### Params:
+* text - The string to wrap in color
 ***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
