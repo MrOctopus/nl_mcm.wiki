@@ -9,8 +9,8 @@ Only the original STATE api functions are still supported as part of the new api
 ## Overview
 ### Properties
 * [CURRENT_FONT](#CURRENT_FONT)
-* [FONT_DEFAULT](#FONT_DEFAULT)
-* [FONT_PAPER](#FONT_PAPER)
+* [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
+* [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [MCM_ID](#MCM_ID)
 * [MCM_QUEST](#MCM_QUEST)
 * [MCM_QuickHotkey](#MCM_QuickHotkey)
@@ -50,11 +50,11 @@ Get the current font.
 ##### Get:
 Current font
 ***
-#### <a id="FONT_DEFAULT"></a> `int property FONT_DEFAULT = 0x00 autoreadonly`
- Default font color 
+#### <a id="FONT_TYPE_DEFAULT"></a> `int property FONT_TYPE_DEFAULT = 0x00 autoreadonly`
+ Default type font 
 ***
-#### <a id="FONT_PAPER"></a> `int property FONT_PAPER = 0x01 autoreadonly`
- Paper font color 
+#### <a id="FONT_TYPE_PAPER"></a> `int property FONT_TYPE_PAPER = 0x01 autoreadonly`
+ Paper type font 
 ***
 #### <a id="MCM_ID"></a> `int property MCM_ID`
 Retrieve's the mcm's mod id. \
@@ -129,7 +129,7 @@ Does not switch automatically depending on the installed UI skin.
 
 ##### Params:
 * text - The string to wrap in color
-* color - The color code, RGB format (FFFFFF)
+* color - The color code, RGB format (#FFFFFF)
 ***
 #### <a id="FONT_DANGER"></a> `string function FONT_DANGER(string text = "")`
 Wraps a string in the FONT_DANGER type formatting. \
@@ -227,11 +227,11 @@ NOTE: This will always unlock the common store
 * new_value - The new string
 ***
 #### <a id="SetFont"></a> `function SetFont(int font = 0x00)`
-Set font color. \
-See: [Default Color](#FONT_DEFAULT) and [Paper Color](#FONT_PAPER).
+Set font type. \
+See: [Default Color](#FONT_TYPE_DEFAULT) and [Paper Color](#FONT_TYPE_PAPER).
 
 ##### Params:
-* font - The new font color
+* font - The new font type
 ***
 #### <a id="SetLandingPage"></a> `function SetLandingPage(string page_name)`
 Set the MCM landing page.
