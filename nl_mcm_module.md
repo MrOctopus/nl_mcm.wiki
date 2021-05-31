@@ -9,6 +9,8 @@ Only the original STATE api functions are still supported as part of the new api
 ## Overview
 ### Properties
 * [CURRENT_FONT](#CURRENT_FONT)
+* [DEBUG_FLAG_N](#DEBUG_FLAG_N)
+* [DEBUG_FLAG_T](#DEBUG_FLAG_T)
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [MCM_ID](#MCM_ID)
@@ -20,6 +22,7 @@ Only the original STATE api functions are still supported as part of the new api
 ### Functions
 * [AddParagraph](#AddParagraph)
 * [CloseMCM](#CloseMCM)
+* [DEBUG_MSG](#DEBUG_MSG)
 * [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
 * [FONT_CUSTOM](#FONT_CUSTOM)
 * [FONT_DANGER](#FONT_DANGER)
@@ -30,6 +33,7 @@ Only the original STATE api functions are still supported as part of the new api
 * [FONT_WARNING](#FONT_WARNING)
 * [GetCommonStore](#GetCommonStore)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
+* [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
 * [GoToPage](#GoToPage)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
 * [RefreshPages](#RefreshPages)
@@ -49,6 +53,12 @@ Get the current font.
 
 ##### Get:
 Current font
+***
+#### <a id="DEBUG_FLAG_N"></a> `int property DEBUG_FLAG_N = 0x02 autoreadonly`
+ Notification debug flag
+***
+#### <a id="DEBUG_FLAG_T"></a> `int property DEBUG_FLAG_T = 0x01 autoreadonly`
+ Trace debug flag 
 ***
 #### <a id="FONT_TYPE_DEFAULT"></a> `int property FONT_TYPE_DEFAULT = 0x00 autoreadonly`
  Default type font 
@@ -117,6 +127,15 @@ Close the current MCM.
 ##### Params:
 * close_journal - If set to true, it will close the quest journal too
 ***
+#### <a id="DEBUG_MSG"></a> `function DEBUG_MSG(string msg, int flag = 0x01)`
+Debug helper function for error messages. \
+Prints to a given debug channel in the format "NL_MCM(ModName, ScriptName, PageName): msg".
+
+##### Params:
+* msg - Error message
+* flag - Which debug channel to use. \
+Use either [Trace](#DEBUG_FLAG_T) or [Notifications](#DEBUG_FLAG_N), or both (just add the flags together) FLAG_T + FLAG_N
+***
 #### <a id="DeleteMCMSavedPreset"></a> `function DeleteMCMSavedPreset(string preset_path)`
 Delete a given preset from the settings folder.
 
@@ -183,7 +202,7 @@ NOTE: Always lock the storage if you are planning on using SetCommonStore afterw
 ##### Return:
 The common store string
 ***
-#### <a id="GetMCMSavedPresets"></a> `string[] function GetMCMSavedPresets(string default, string dir_path = ".")`
+#### <a id="GetMCMSavedPresets"></a> `string[] function GetMCMSavedPresets(string default, string dir_path = "")`
 Get an array containing the name of all saved presets.
 
 ##### Params:
@@ -192,6 +211,15 @@ Get an array containing the name of all saved presets.
 
 ##### Return:
 Saved preset names at given path
+***
+#### <a id="GetNumMCMSavedPresets"></a> `int function GetNumMCMSavedPresets(string dir_path = "")`
+Get the number of saved presets.
+
+##### Params:
+* dir_path - The directory path of the presets. Defaults to current mcm menu directory
+
+##### Return:
+Number of saved presets at given path
 ***
 #### <a id="GoToPage"></a> `function GoToPage(string page_name)`
 Go to a given mcm page.
