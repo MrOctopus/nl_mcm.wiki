@@ -15,9 +15,7 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [MCM_ID](#MCM_ID)
-* [MCM_QUEST](#MCM_QUEST)
 * [MCM_QuickHotkey](#MCM_QuickHotkey)
-* [MY_QUEST](#MY_QUEST)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
@@ -78,14 +76,6 @@ Note: Don't cache this, as it might change on gamereloads.
 ##### Get:
 Mcm id
 ***
-#### <a id="MCM_QUEST"></a> `quest property MCM_QUEST`
-Grab the owning quest of the main mcm script. \
-This is identical to casting "UNSAFE_RAW_MCM as quest".
-
-
-##### Get:
-The nl_mcm quest
-***
 #### <a id="MCM_QuickHotkey"></a> `int property MCM_QuickHotkey`
 If this hotkey is set, it allows the user to immediately open or close the mcm menu \
 by pressing the defined hotkey.
@@ -96,14 +86,6 @@ Get the current quickhotkey for the mcm
 
 ##### Set:
 Set the new quickhotkey for the mcm
-***
-#### <a id="MY_QUEST"></a> `quest property MY_QUEST`
-Grab the owning quest of this script. \
-This is identical to casting "self as quest".
-
-
-##### Get:
-This quest
 ***
 #### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM`
 Grab the pointer to the main mcm script. \
