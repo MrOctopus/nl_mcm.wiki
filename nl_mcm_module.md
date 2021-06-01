@@ -3,12 +3,13 @@
 ### Author: NeverLost
 ### Version: 1.0.0
 This documents the new API functions in nl_mcm. \
-For the original MCM Api, view [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
-Only the original STATE api functions are still supported as part of the new api.
+For the original MCM Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
+Only STATE api functions are supported as part of the new api.
 
 ## Overview
 ### Properties
 * [CURRENT_FONT](#CURRENT_FONT)
+* [DEBUG_FLAG_E](#DEBUG_FLAG_E)
 * [DEBUG_FLAG_N](#DEBUG_FLAG_N)
 * [DEBUG_FLAG_T](#DEBUG_FLAG_T)
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
@@ -53,6 +54,9 @@ Get the current font.
 
 ##### Get:
 Current font
+***
+#### <a id="DEBUG_FLAG_E"></a> `int property DEBUG_FLAG_E = 0x00 autoreadonly`
+ Empty debug flag 
 ***
 #### <a id="DEBUG_FLAG_N"></a> `int property DEBUG_FLAG_N = 0x02 autoreadonly`
  Notification debug flag
@@ -127,14 +131,17 @@ Close the current MCM.
 ##### Params:
 * close_journal - If set to true, it will close the quest journal too
 ***
-#### <a id="DEBUG_MSG"></a> `function DEBUG_MSG(string msg, int flag = 0x01)`
+#### <a id="DEBUG_MSG"></a> `string function DEBUG_MSG(string msg = "", int flag = 0x01)`
 Debug helper function for error messages. \
 Prints to a given debug channel in the format "NL_MCM(ModName, ScriptName, PageName): msg".
 
 ##### Params:
 * msg - Error message
 * flag - Which debug channel to use. \
-Use either [Trace](#DEBUG_FLAG_T) or [Notifications](#DEBUG_FLAG_N), or both (just add the flags together) FLAG_T + FLAG_N
+Use either [Empty](#DEBUG_FLAG_E), [Trace](#DEBUG_FLAG_T), [Notifications](#DEBUG_FLAG_N), or combinations (just add the flags together) FLAG_T + FLAG_N
+
+##### Return:
+The concatted error message
 ***
 #### <a id="DeleteMCMSavedPreset"></a> `function DeleteMCMSavedPreset(string preset_path)`
 Delete a given preset from the settings folder.
