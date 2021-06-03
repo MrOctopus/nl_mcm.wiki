@@ -28,6 +28,7 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_SECONDARY](#FONT_SECONDARY)
 * [FONT_SUCCESS](#FONT_SUCCESS)
 * [FONT_WARNING](#FONT_WARNING)
+* [ForcePageListReset](#ForcePageListReset)
 * [GetCommonStore](#GetCommonStore)
 * [GetCurrentFont](#GetCurrentFont)
 * [GetFullMCMPresetPath](#GetFullMCMPresetPath)
@@ -36,7 +37,6 @@ Only STATE api functions are supported as part of the new api.
 * [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
 * [GoToPage](#GoToPage)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
-* [RefreshPages](#RefreshPages)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
 * [SetFont](#SetFont)
@@ -167,6 +167,14 @@ Switches automatically depending on the installed UI skin.
 ##### Params:
 * text - The string to wrap in color
 ***
+#### <a id="ForcePageListReset"></a> `function ForcePageListReset(bool stay = true)`
+Refreshes the mod's mcm page list. \
+Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu, \
+which will require the page list to be refreshed.
+
+##### Params:
+* stay - Should the user stay on the page
+***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
 NOTE: Always lock the storage if you are planning on using SetCommonStore afterwards.
@@ -229,14 +237,6 @@ Calls the local LoadData function on all module scripts, using the JObjects load
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
-***
-#### <a id="RefreshPages"></a> `function RefreshPages(bool stay = true)`
-Refreshes the mod's mcm pages. \
-Useful for situations where new pages/modules have been registered whilst the player is still in the mod's mcm menu, \
-which will require the page list to be refreshed.
-
-##### Params:
-* stay - Should the user stay on the page
 ***
 #### <a id="SaveMCMToPreset"></a> `function SaveMCMToPreset(string preset_path)`
 Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
