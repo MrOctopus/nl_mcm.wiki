@@ -30,6 +30,7 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_WARNING](#FONT_WARNING)
 * [GetCommonStore](#GetCommonStore)
 * [GetCurrentFont](#GetCurrentFont)
+* [GetFullPresetPath](#GetFullPresetPath)
 * [GetMCMID](#GetMCMID)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
@@ -181,6 +182,15 @@ Getter for the current font.
 
 ##### Return:
 Current font
+***
+#### <a id="GetFullPresetPath"></a> `string function GetFullPresetPath(string preset_path)`
+Gets the full path for a given preset_path
+
+##### Params:
+* preset_path - The local path to the stored preset
+
+##### Return:
+The full preset path
 ***
 #### <a id="GetMCMID"></a> `int function GetMCMID()`
 Getter for the MCM's mod id. \
