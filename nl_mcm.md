@@ -26,7 +26,7 @@
 #### <a id="DEBUG_FLAG_T"></a> `int property DEBUG_FLAG_T = 0x01 autoreadonly`
  Trace debug flag 
 ***
-#### <a id="MCM_PATH_SETTINGS"></a> `string property MCM_PATH_SETTINGS`
+#### <a id="MCM_PATH_SETTINGS"></a> `string property MCM_PATH_SETTINGS hidden`
 Concats the standard file path and mod name.
 
 

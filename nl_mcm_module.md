@@ -8,14 +8,12 @@ Only STATE api functions are supported as part of the new api.
 
 ## Overview
 ### Properties
-* [CURRENT_FONT](#CURRENT_FONT)
 * [DEBUG_FLAG_E](#DEBUG_FLAG_E)
 * [DEBUG_FLAG_N](#DEBUG_FLAG_N)
 * [DEBUG_FLAG_T](#DEBUG_FLAG_T)
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
-* [MCM_ID](#MCM_ID)
-* [MCM_QuickHotkey](#MCM_QuickHotkey)
+* [QuickHotkey](#QuickHotkey)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
 
 ### Functions
@@ -31,6 +29,8 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_SUCCESS](#FONT_SUCCESS)
 * [FONT_WARNING](#FONT_WARNING)
 * [GetCommonStore](#GetCommonStore)
+* [GetCurrentFont](#GetCurrentFont)
+* [GetMCMID](#GetMCMID)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
 * [GoToPage](#GoToPage)
@@ -46,13 +46,6 @@ Only STATE api functions are supported as part of the new api.
 * [SetSplashScreen](#SetSplashScreen)
 
 ## Properties
-#### <a id="CURRENT_FONT"></a> `int property CURRENT_FONT`
-Get the current font.
-
-
-##### Get:
-Current font
-***
 #### <a id="DEBUG_FLAG_E"></a> `int property DEBUG_FLAG_E = 0x00 autoreadonly`
  Empty debug flag 
 ***
@@ -68,15 +61,7 @@ Current font
 #### <a id="FONT_TYPE_PAPER"></a> `int property FONT_TYPE_PAPER = 0x01 autoreadonly`
  Paper type font 
 ***
-#### <a id="MCM_ID"></a> `int property MCM_ID`
-Retrieve's the mcm's mod id. \
-Note: Don't cache this, as it might change on gamereloads.
-
-
-##### Get:
-Mcm id
-***
-#### <a id="MCM_QuickHotkey"></a> `int property MCM_QuickHotkey`
+#### <a id="QuickHotkey"></a> `int property QuickHotkey hidden`
 If this hotkey is set, it allows the user to immediately open or close the mcm menu \
 by pressing the defined hotkey.
 
@@ -87,7 +72,7 @@ Get the current quickhotkey for the mcm
 ##### Set:
 Set the new quickhotkey for the mcm
 ***
-#### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM`
+#### <a id="UNSAFE_RAW_MCM"></a> `nl_mcm property UNSAFE_RAW_MCM hidden`
 Grab the pointer to the main mcm script. \
 Note: You can speed up your script by using this, but you better know what you are doing.
 
@@ -190,6 +175,19 @@ NOTE: Always lock the storage if you are planning on using SetCommonStore afterw
 
 ##### Return:
 The common store string
+***
+#### <a id="GetCurrentFont"></a> `int function GetCurrentFont()`
+Getter for the current font.
+
+##### Return:
+Current font
+***
+#### <a id="GetMCMID"></a> `int function GetMCMID()`
+Getter for the MCM's mod id. \
+Note: Don't cache this, as it might change on gamereloads.
+
+##### Return:
+MCM id
 ***
 #### <a id="GetMCMSavedPresets"></a> `string[] function GetMCMSavedPresets(string default, string dir_path = "")`
 Get an array containing the name of all saved presets.
