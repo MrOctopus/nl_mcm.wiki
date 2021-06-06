@@ -9,6 +9,7 @@
 * [DEBUG_FLAG_E](#DEBUG_FLAG_E)
 * [DEBUG_FLAG_N](#DEBUG_FLAG_N)
 * [DEBUG_FLAG_T](#DEBUG_FLAG_T)
+* [MCM_EXT](#MCM_EXT)
 * [MCM_PATH_SETTINGS](#MCM_PATH_SETTINGS)
 
 ### Functions
@@ -25,6 +26,9 @@
 ***
 #### <a id="DEBUG_FLAG_T"></a> `int property DEBUG_FLAG_T = 0x01 autoreadonly`
  Trace debug flag 
+***
+#### <a id="MCM_EXT"></a> `string property MCM_EXT = ".nlset" autoreadonly`
+ Preset file extension 
 ***
 #### <a id="MCM_PATH_SETTINGS"></a> `string property MCM_PATH_SETTINGS hidden`
 Concats the standard file path and mod name.
