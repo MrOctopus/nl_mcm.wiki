@@ -1,8 +1,8 @@
 # Documentation (nl_mcm)
 
 ### Author: NeverLost
-### Version: 1.0.2
-
+### Version: 1.0.3
+This documents the important functions in the backbone nl_mcm script. \
 
 ## Overview
 ### Properties
