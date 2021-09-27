@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.0.3
+### Version: 1.0.4
 This documents the new API functions in nl_mcm. \
 For the original MCM Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -37,6 +37,7 @@ Only STATE api functions are supported as part of the new api.
 * [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
 * [GoToPage](#GoToPage)
 * [LoadMCMFromPreset](#LoadMCMFromPreset)
+* [OpenMCM](#OpenMCM)
 * [SaveMCMToPreset](#SaveMCMToPreset)
 * [SetCommonStore](#SetCommonStore)
 * [SetFont](#SetFont)
@@ -237,6 +238,12 @@ Calls the local LoadData function on all module scripts, using the JObjects load
 
 ##### Params:
 * preset_path - The path to the preset to load settings from
+***
+#### <a id="OpenMCM"></a> `function OpenMCM(string landing_page_name = "")`
+Open the current MCM.
+
+##### Params:
+* landing_page_name - If set to a valid page name, it will open the MCM at this page
 ***
 #### <a id="SaveMCMToPreset"></a> `function SaveMCMToPreset(string preset_path)`
 Calls the local SaveData function on all module scripts, storing the resulting JObjects under the given file name.
