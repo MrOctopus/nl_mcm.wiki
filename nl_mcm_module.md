@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.0.5
+### Version: 1.0.8
 This documents the new API functions in nl_mcm. \
 For the original MCM Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -14,6 +14,7 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
+* [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
 
 ### Functions
@@ -33,6 +34,7 @@ Only STATE api functions are supported as part of the new api.
 * [SetLandingPage](#SetLandingPage)
 * [SetSplashScreen](#SetSplashScreen)
 * [SetFont](#SetFont)
+* [SetPersistentMCMPreset](#SetPersistentMCMPreset)
 * [AddParagraph](#AddParagraph)
 * [SetSliderDialog](#SetSliderDialog)
 * [SetMenuDialog](#SetMenuDialog)
@@ -70,6 +72,13 @@ Note: You can speed up your script by using this, but you better know what you a
 
 **Get:**
 The nl_mcm script
+***
+#### <a id="PlayerUpdatedOptions"></a> `bool property PlayerUpdatedOptions hidden`
+Check if the user has changed any of the mcm options.
+
+
+**Get:**
+Get the update state for the current session
 ***
 #### <a id="QuickHotkey"></a> `int property QuickHotkey hidden`
 If this hotkey is set, it allows the user to immediately open or close the mcm menu \
@@ -202,6 +211,12 @@ See: [Default Color](#FONT_TYPE_DEFAULT) and [Paper Color](#FONT_TYPE_PAPER).
 
 **Params:**
 * font - The new font type
+***
+#### <a id="SetPersistentMCMPreset"></a> `function SetPersistentMCMPreset(string preset_path)`
+Set the preset file path that will be used to persist user settings across save games.
+
+**Params:**
+* preset_path - The path to the preset to save and load settings to/from
 ***
 #### <a id="AddParagraph"></a> `function AddParagraph(string text, string format = "", int flags = 0x01)`
 A convenience function to add a paragraph of text to the mcm page. \
