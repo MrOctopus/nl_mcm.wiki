@@ -11,6 +11,14 @@ Only STATE api functions are supported as part of the new api.
 * [DEBUG_FLAG_E](#DEBUG_FLAG_E)
 * [DEBUG_FLAG_T](#DEBUG_FLAG_T)
 * [DEBUG_FLAG_N](#DEBUG_FLAG_N)
+* [OK](#OK)
+* [ERROR](#ERROR)
+* [ERROR_MODULE_FULL](#ERROR_MODULE_FULL)
+* [ERROR_MODULE_TAKEN](#ERROR_MODULE_TAKEN)
+* [ERROR_MODULE_INIT](#ERROR_MODULE_INIT)
+* [ERROR_MODULE_NONE](#ERROR_MODULE_NONE)
+* [ERROR_MCM_NONEQUEST](#ERROR_MCM_NONEQUEST)
+* [ERROR_MCM_NONE](#ERROR_MCM_NONE)
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
@@ -19,6 +27,8 @@ Only STATE api functions are supported as part of the new api.
 
 ### Functions
 * [DEBUG_MSG](#DEBUG_MSG)
+* [RegisterModule](#RegisterModule)
+* [UnregisterModule](#UnregisterModule)
 * [FONT_PRIMARY](#FONT_PRIMARY)
 * [FONT_SECONDARY](#FONT_SECONDARY)
 * [FONT_SUCCESS](#FONT_SUCCESS)
@@ -58,6 +68,30 @@ Only STATE api functions are supported as part of the new api.
 ***
 #### <a id="DEBUG_FLAG_N"></a> `int property DEBUG_FLAG_N = 0x02 autoreadonly`
  Notification debug flag
+***
+#### <a id="OK"></a> `int property OK = 1 autoreadonly`
+ Return code for general success 
+***
+#### <a id="ERROR"></a> `int property ERROR = 0 autoreadonly`
+ Return code for general errors 
+***
+#### <a id="ERROR_MODULE_FULL"></a> `int property ERROR_MODULE_FULL = -1 autoreadonly`
+ Return code for max module/page limit being reached 
+***
+#### <a id="ERROR_MODULE_TAKEN"></a> `int property ERROR_MODULE_TAKEN = -2 autoreadonly`
+ Return code for module/page name being taken 
+***
+#### <a id="ERROR_MODULE_INIT"></a> `int property ERROR_MODULE_INIT = -3 autoreadonly`
+ Return code for the MCM not being initialized 
+***
+#### <a id="ERROR_MODULE_NONE"></a> `int property ERROR_MODULE_NONE = -4 autoreadonly`
+ Return code for the MCM not containing the given module/page name 
+***
+#### <a id="ERROR_MCM_NONEQUEST"></a> `int property ERROR_MCM_NONEQUEST = -10 autoreadonly`
+ Return code for the MCM quest editorid not being found 
+***
+#### <a id="ERROR_MCM_NONE"></a> `int property ERROR_MCM_NONE = -20 autoreadonly`
+ Return code for the MCM quest not having a nl_mcm script attached 
 ***
 #### <a id="FONT_TYPE_DEFAULT"></a> `int property FONT_TYPE_DEFAULT = 0x00 autoreadonly`
  Default type font 
@@ -104,6 +138,23 @@ Use either [Empty](#DEBUG_FLAG_E), [Trace](#DEBUG_FLAG_T), [Notifications](#DEBU
 
 **Return:**
 The concatted error message
+***
+#### <a id="RegisterModule"></a> `int function RegisterModule(string page_name, int z = 0, string quest_editorid = "")`
+Register the module/page to a MCM.
+
+**Params:**
+* page_name - The page name to display in the MCM
+* z - The z index of the module/page in the MCM page list. Lower values will appear first
+* quest_editorid - The editor id of the quest containing the nl_mcm script. Defaults to the same quest as the module is attached to
+
+**Return:**
+The error code
+***
+#### <a id="UnregisterModule"></a> `int function UnregisterModule()`
+Unregister the module/page from the MCM.
+
+**Return:**
+The error code
 ***
 #### <a id="FONT_PRIMARY"></a> `string function FONT_PRIMARY(string text = "")`
 Wraps a string in the FONT_PRIMARY type formatting. \
