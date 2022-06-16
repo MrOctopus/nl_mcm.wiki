@@ -70,28 +70,28 @@ Only STATE api functions are supported as part of the new api.
  Notification debug flag
 ***
 #### <a id="OK"></a> `int property OK = 1 autoreadonly`
- Return code for general success 
+ Error return code for general success 
 ***
 #### <a id="ERROR"></a> `int property ERROR = 0 autoreadonly`
- Return code for general errors 
+ Error return code for general errors 
 ***
 #### <a id="ERROR_MODULE_FULL"></a> `int property ERROR_MODULE_FULL = -1 autoreadonly`
- Return code for max module/page limit being reached 
+ Error return code for max module/page limit being reached 
 ***
 #### <a id="ERROR_MODULE_TAKEN"></a> `int property ERROR_MODULE_TAKEN = -2 autoreadonly`
- Return code for module/page name being taken 
+ Error return code for module/page name being taken 
 ***
 #### <a id="ERROR_MODULE_INIT"></a> `int property ERROR_MODULE_INIT = -3 autoreadonly`
- Return code for the MCM not being initialized 
+ Error return code for the MCM not being initialized 
 ***
 #### <a id="ERROR_MODULE_NONE"></a> `int property ERROR_MODULE_NONE = -4 autoreadonly`
- Return code for the MCM not containing the given module/page name 
+ Error return code for the MCM not containing the given module/page name 
 ***
 #### <a id="ERROR_MCM_NONEQUEST"></a> `int property ERROR_MCM_NONEQUEST = -10 autoreadonly`
- Return code for the MCM quest editorid not being found 
+ Error return code for the MCM quest editorid not being found 
 ***
 #### <a id="ERROR_MCM_NONE"></a> `int property ERROR_MCM_NONE = -20 autoreadonly`
- Return code for the MCM quest not having a nl_mcm script attached 
+ Error return code for the MCM quest not having a nl_mcm script attached 
 ***
 #### <a id="FONT_TYPE_DEFAULT"></a> `int property FONT_TYPE_DEFAULT = 0x00 autoreadonly`
  Default type font 
