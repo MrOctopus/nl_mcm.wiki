@@ -151,7 +151,7 @@ Register the module/page to a MCM.
 The error code
 ***
 #### <a id="UnregisterModule"></a> `int function UnregisterModule()`
-Unregister the module/page from the MCM.
+Unregister the module/page from the current attached MCM.
 
 **Return:**
 The error code
