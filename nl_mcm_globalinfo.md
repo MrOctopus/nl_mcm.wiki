@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_globalinfo)
 
 ### Author: NeverLost
-### Version: 1.0.8
+### Version: 1.0.9
 This documents useful global functions to check the nl_mcm api version/state.
 
 ## Overview

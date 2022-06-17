@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.0.8
+### Version: 1.0.9
 This documents the new API functions in nl_mcm. \
 For the original MCM Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -28,7 +28,9 @@ Only STATE api functions are supported as part of the new api.
 ### Functions
 * [DEBUG_MSG](#DEBUG_MSG)
 * [RegisterModule](#RegisterModule)
+* [GetModule](#GetModule)
 * [UnregisterModule](#UnregisterModule)
+* [UnregisterAllModules](#UnregisterAllModules)
 * [FONT_PRIMARY](#FONT_PRIMARY)
 * [FONT_SECONDARY](#FONT_SECONDARY)
 * [FONT_SUCCESS](#FONT_SUCCESS)
@@ -150,8 +152,20 @@ Register the module/page to a MCM.
 **Return:**
 The error code
 ***
+#### <a id="GetModule"></a> `nl_mcm_module function GetModule(string page_name)`
+Get a module/page from the attached MCM.
+
+**Return:**
+The nl_mcm_module script. Remember to cast this value to your own extending script type
+***
 #### <a id="UnregisterModule"></a> `int function UnregisterModule()`
-Unregister the module/page from the current attached MCM.
+Unregister the module/page from the attached MCM.
+
+**Return:**
+The error code
+***
+#### <a id="UnregisterAllModules"></a> `int function UnregisterAllModules()`
+Unregister all modules/pages from the attached MCM.
 
 **Return:**
 The error code
