@@ -1,9 +1,9 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.0.9
+### Version: 1.1.0
 This documents the new API functions in nl_mcm. \
-For the original MCM Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
+For the original mcm Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
 
 ## Overview
@@ -22,12 +22,14 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
+* [IsModuleRegistered](#IsModuleRegistered)
 * [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
 
 ### Functions
 * [DEBUG_MSG](#DEBUG_MSG)
 * [RegisterModule](#RegisterModule)
+* [RenameModule](#RenameModule)
 * [GetModule](#GetModule)
 * [UnregisterModule](#UnregisterModule)
 * [UnregisterAllModules](#UnregisterAllModules)
@@ -84,16 +86,16 @@ Only STATE api functions are supported as part of the new api.
  Error return code for module/page name being taken 
 ***
 #### <a id="ERROR_MODULE_INIT"></a> `int property ERROR_MODULE_INIT = -3 autoreadonly`
- Error return code for the MCM not being initialized 
+ Error return code for the mcm not being initialized 
 ***
 #### <a id="ERROR_MODULE_NONE"></a> `int property ERROR_MODULE_NONE = -4 autoreadonly`
- Error return code for the MCM not containing the given module/page name 
+ Error return code for the mcm not containing the given module/page name 
 ***
 #### <a id="ERROR_MCM_NONEQUEST"></a> `int property ERROR_MCM_NONEQUEST = -10 autoreadonly`
- Error return code for the MCM quest editorid not being found 
+ Error return code for the mcm quest editorid not being found 
 ***
 #### <a id="ERROR_MCM_NONE"></a> `int property ERROR_MCM_NONE = -20 autoreadonly`
- Error return code for the MCM quest not having a nl_mcm script attached 
+ Error return code for the mcm quest not having a nl_mcm script attached 
 ***
 #### <a id="FONT_TYPE_DEFAULT"></a> `int property FONT_TYPE_DEFAULT = 0x00 autoreadonly`
  Default type font 
@@ -108,6 +110,13 @@ Note: You can speed up your script by using this, but you better know what you a
 
 **Get:**
 The nl_mcm script
+***
+#### <a id="IsModuleRegistered"></a> `bool property IsModuleRegistered hidden`
+Check if the module is registered to a mcm.
+
+
+**Get:**
+Get the module's state
 ***
 #### <a id="PlayerUpdatedOptions"></a> `bool property PlayerUpdatedOptions hidden`
 Check if the user has changed any of the mcm options.
@@ -142,30 +151,36 @@ Use either [Empty](#DEBUG_FLAG_E), [Trace](#DEBUG_FLAG_T), [Notifications](#DEBU
 The concatted error message
 ***
 #### <a id="RegisterModule"></a> `int function RegisterModule(string page_name, int z = 0, string quest_editorid = "")`
-Register the module/page to a MCM.
+Register the module/page to a mcm.
 
 **Params:**
-* page_name - The page name to display in the MCM
-* z - The z index of the module/page in the MCM page list. Lower values will appear first
+* page_name - The page name to display in the mcm
+* z - The z index of the module/page in the mcm page list. Lower values will appear first
 * quest_editorid - The editor id of the quest containing the nl_mcm script. Defaults to the same quest as the module is attached to
 
 **Return:**
 The error code
 ***
+#### <a id="RenameModule"></a> `int function RenameModule(string page_name)`
+Rename the module's page name in the attached mcm.
+
+**Return:**
+The error code
+***
 #### <a id="GetModule"></a> `nl_mcm_module function GetModule(string page_name)`
-Get a module/page from the attached MCM.
+Get another module/page from the attached mcm.
 
 **Return:**
 The nl_mcm_module script. Remember to cast this value to your own extending script type
 ***
 #### <a id="UnregisterModule"></a> `int function UnregisterModule()`
-Unregister the module/page from the attached MCM.
+Unregister the module/page from the attached mcm.
 
 **Return:**
 The error code
 ***
 #### <a id="UnregisterAllModules"></a> `int function UnregisterAllModules()`
-Unregister all modules/pages from the attached MCM.
+Unregister all modules/pages from the attached mcm.
 
 **Return:**
 The error code
@@ -227,11 +242,11 @@ Getter for the current font.
 Current font
 ***
 #### <a id="GetMCMID"></a> `int function GetMCMID()`
-Getter for the MCM's mod id. \
+Getter for the mcm's mod id. \
 Note: Don't cache this, as it might change on gamereloads.
 
 **Return:**
-MCM id
+Mcm id
 ***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
@@ -251,13 +266,13 @@ NOTE: This will always unlock the common store
 * new_value - The new string
 ***
 #### <a id="SetModName"></a> `function SetModName(string name)`
-Set the mod page name. Can only be used before the MCM has been initialized.
+Set the mod page name. Can only be used before the mcm has been initialized.
 
 **Params:**
 * name - The mod's name
 ***
 #### <a id="SetLandingPage"></a> `function SetLandingPage(string page_name)`
-Set the MCM landing page.
+Set the mcm landing page.
 
 **Params:**
 * page_name - The landing page's name
@@ -326,13 +341,13 @@ Go to a given mcm page.
 * page_name - The page to go to
 ***
 #### <a id="OpenMCM"></a> `function OpenMCM(string landing_page_name = "")`
-Open the current MCM.
+Open the attached mcm.
 
 **Params:**
-* landing_page_name - If set to a valid page name, it will open the MCM at this page
+* landing_page_name - If set to a valid page name, it will open the mcm at this page
 ***
 #### <a id="CloseMCM"></a> `function CloseMCM(bool close_journal = false)`
-Close the current MCM.
+Close the attached mcm.
 
 **Params:**
 * close_journal - If set to true, it will close the quest journal too
