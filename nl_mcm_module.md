@@ -164,6 +164,9 @@ The error code
 #### <a id="RenameModule"></a> `int function RenameModule(string page_name)`
 Rename the module's page name in the attached mcm.
 
+**Params:**
+* page_name - The new page name
+
 **Return:**
 The error code
 ***
