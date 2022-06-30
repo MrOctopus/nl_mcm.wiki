@@ -250,7 +250,7 @@ Refer to the SkyUI API
 
 ## Events
 #### <a id="OnVersionUpdate"></a> `event OnVersionUpdate(int new_version)`
-- OVERRIDE - \
+| OVERRIDE | \
 NL_MCM's page based version of OnVersionUpdate(). \
 See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
 
@@ -258,69 +258,69 @@ See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/
 * new_version - Refer to the SkyUI API
 ***
 #### <a id="OnGameReload"></a> `event OnGameReload()`
-- OVERRIDE - \
+| OVERRIDE | \
 NL_MCM's page based version of OnGameReload. \
 Does not require you to call parent.OnGameReload() as with SkyUI. \
 See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
 ***
 #### <a id="OnConfigClose"></a> `event OnConfigClose()`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
 #### <a id="OnPageInit"></a> `event OnPageInit()`
-- OVERRIDE - \
+| OVERRIDE | \
 NL_MCM's page based version of OnConfigInit. \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
 #### <a id="OnPageDraw"></a> `event OnPageDraw()`
-- OVERRIDE - \
+| OVERRIDE | \
 NL_MCM's page based version of OnPageReset. \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
 #### <a id="OnDefaultST"></a> `event OnDefaultST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnHighlightST"></a> `event OnHighlightST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnSelectST"></a> `event OnSelectST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnSliderOpenST"></a> `event OnSliderOpenST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnMenuOpenST"></a> `event OnMenuOpenST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnColorOpenST"></a> `event OnColorOpenST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnSliderAcceptST"></a> `event OnSliderAcceptST(string state_id, float f)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
@@ -328,7 +328,7 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 * f - Refer to the SkyUI API
 ***
 #### <a id="OnMenuAcceptST"></a> `event OnMenuAcceptST(string state_id, int i)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
@@ -336,7 +336,7 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 * i - Refer to the SkyUI API
 ***
 #### <a id="OnColorAcceptST"></a> `event OnColorAcceptST(string state_id, int col)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
@@ -344,14 +344,14 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 * col - Refer to the SkyUI API
 ***
 #### <a id="OnInputOpenST"></a> `event OnInputOpenST(string state_id)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
 * state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
 ***
 #### <a id="OnInputAcceptST"></a> `event OnInputAcceptST(string state_id, string str)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
@@ -359,7 +359,7 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 * str - Refer to the SkyUI API
 ***
 #### <a id="OnKeyMapChangeST"></a> `event OnKeyMapChangeST(string state_id, int keyCode)`
-- OVERRIDE - \
+| OVERRIDE | \
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 
 **Params:**
@@ -882,7 +882,7 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 Refer to the SkyUI API
 ***
 #### <a id="GetVersion"></a> `int function GetVersion()`
-- OVERRIDE - \
+| OVERRIDE | \
 NL_MCM's page based version of GetVersion(). \
 See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
 
@@ -890,7 +890,7 @@ See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/
 Refer to the SkyUI API
 ***
 #### <a id="SaveData"></a> `int function SaveData()`
-- OVERRIDE - \
+| OVERRIDE | \
 Requires JContainers to function. \
 Function to save the page's/module's data to a MCM preset. Use jContainers to create a object type of your choice and store the data in it.
 
@@ -898,7 +898,7 @@ Function to save the page's/module's data to a MCM preset. Use jContainers to cr
 Your jContainer object id
 ***
 #### <a id="LoadData"></a> `function LoadData(int jObj)`
-- OVERRIDE - \
+| OVERRIDE | \
 Requires JContainers to function. \
 Function to load the page's/module's data from a MCM preset. Use jContainers to load the object data you previously stored in SaveData().
 
