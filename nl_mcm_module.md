@@ -29,8 +29,8 @@ Only STATE api functions are supported as part of the new api.
 * [PageOrder](#PageOrder)
 * [OPTION_FLAG_NONE](#OPTION_FLAG_NONE)
 * [OPTION_FLAG_DISABLED](#OPTION_FLAG_DISABLED)
-* [OPTION_FLAG_HIDDEN	](#OPTION_FLAG_HIDDEN	)
-* [OPTION_FLAG_WITH_UNMAP	=](#OPTION_FLAG_WITH_UNMAP	=)
+* [OPTION_FLAG_HIDDEN](#OPTION_FLAG_HIDDEN)
+* [OPTION_FLAG_WITH_UNMAP](#OPTION_FLAG_WITH_UNMAP)
 * [LEFT_TO_RIGHT](#LEFT_TO_RIGHT)
 * [TOP_TO_BOTTOM](#TOP_TO_BOTTOM)
 * [CurrentVersion](#CurrentVersion)
@@ -227,10 +227,10 @@ See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-R
 #### <a id="OPTION_FLAG_DISABLED"></a> `int property OPTION_FLAG_DISABLED = 0x01 autoReadonly`
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
-#### <a id="OPTION_FLAG_HIDDEN	"></a> `int property OPTION_FLAG_HIDDEN	 = 0x02 autoReadonly`
+#### <a id="OPTION_FLAG_HIDDEN"></a> `int property OPTION_FLAG_HIDDEN = 0x02 autoReadonly`
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
-#### <a id="OPTION_FLAG_WITH_UNMAP	="></a> `int property OPTION_FLAG_WITH_UNMAP	= 0x04 autoReadonly`
+#### <a id="OPTION_FLAG_WITH_UNMAP"></a> `int property OPTION_FLAG_WITH_UNMAP = 0x04 autoReadonly`
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
 ***
 #### <a id="LEFT_TO_RIGHT"></a> `int property LEFT_TO_RIGHT = 1 autoReadonly`
