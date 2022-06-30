@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.1.0
+### Version: 1.1.1
 This documents the new API functions in nl_mcm. \
 For the original mcm Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -25,12 +25,40 @@ Only STATE api functions are supported as part of the new api.
 * [IsModuleRegistered](#IsModuleRegistered)
 * [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
+* [PageName](#PageName)
+* [PageOrder](#PageOrder)
+* [OPTION_FLAG_NONE](#OPTION_FLAG_NONE)
+* [OPTION_FLAG_DISABLED](#OPTION_FLAG_DISABLED)
+* [OPTION_FLAG_HIDDEN	](#OPTION_FLAG_HIDDEN	)
+* [OPTION_FLAG_WITH_UNMAP	=](#OPTION_FLAG_WITH_UNMAP	=)
+* [LEFT_TO_RIGHT](#LEFT_TO_RIGHT)
+* [TOP_TO_BOTTOM](#TOP_TO_BOTTOM)
+* [CurrentVersion](#CurrentVersion)
+
+### Events
+* [OnVersionUpdate](#OnVersionUpdate)
+* [OnGameReload](#OnGameReload)
+* [OnConfigClose](#OnConfigClose)
+* [OnPageInit](#OnPageInit)
+* [OnPageDraw](#OnPageDraw)
+* [OnDefaultST](#OnDefaultST)
+* [OnHighlightST](#OnHighlightST)
+* [OnSelectST](#OnSelectST)
+* [OnSliderOpenST](#OnSliderOpenST)
+* [OnMenuOpenST](#OnMenuOpenST)
+* [OnColorOpenST](#OnColorOpenST)
+* [OnSliderAcceptST](#OnSliderAcceptST)
+* [OnMenuAcceptST](#OnMenuAcceptST)
+* [OnColorAcceptST](#OnColorAcceptST)
+* [OnInputOpenST](#OnInputOpenST)
+* [OnInputAcceptST](#OnInputAcceptST)
+* [OnKeyMapChangeST](#OnKeyMapChangeST)
 
 ### Functions
 * [DEBUG_MSG](#DEBUG_MSG)
 * [RegisterModule](#RegisterModule)
 * [RenameModule](#RenameModule)
-* [GetModule](#GetModule)
+* [GetOtherModule](#GetOtherModule)
 * [UnregisterModule](#UnregisterModule)
 * [UnregisterAllModules](#UnregisterAllModules)
 * [FONT_PRIMARY](#FONT_PRIMARY)
@@ -62,6 +90,43 @@ Only STATE api functions are supported as part of the new api.
 * [GetNumMCMSavedPresets](#GetNumMCMSavedPresets)
 * [GetMCMSavedPresets](#GetMCMSavedPresets)
 * [DeleteMCMSavedPreset](#DeleteMCMSavedPreset)
+* [SetCursorFillMode](#SetCursorFillMode)
+* [AddHeaderOption](#AddHeaderOption)
+* [AddEmptyOption](#AddEmptyOption)
+* [AddTextOptionST](#AddTextOptionST)
+* [AddToggleOptionST](#AddToggleOptionST)
+* [AddSliderOptionST](#AddSliderOptionST)
+* [AddMenuOptionST](#AddMenuOptionST)
+* [AddColorOptionST](#AddColorOptionST)
+* [AddKeyMapOptionST](#AddKeyMapOptionST)
+* [AddInputOptionST](#AddInputOptionST)
+* [SetOptionFlagsST](#SetOptionFlagsST)
+* [SetTextOptionValueST](#SetTextOptionValueST)
+* [SetToggleOptionValueST](#SetToggleOptionValueST)
+* [SetSliderOptionValueST](#SetSliderOptionValueST)
+* [SetMenuOptionValueST](#SetMenuOptionValueST)
+* [SetColorOptionValueST](#SetColorOptionValueST)
+* [SetKeyMapOptionValueST](#SetKeyMapOptionValueST)
+* [SetInputOptionValueST](#SetInputOptionValueST)
+* [SetSliderDialogStartValue](#SetSliderDialogStartValue)
+* [SetSliderDialogDefaultValue](#SetSliderDialogDefaultValue)
+* [SetSliderDialogRange](#SetSliderDialogRange)
+* [SetSliderDialogInterval](#SetSliderDialogInterval)
+* [SetMenuDialogStartIndex](#SetMenuDialogStartIndex)
+* [SetMenuDialogDefaultIndex](#SetMenuDialogDefaultIndex)
+* [SetMenuDialogOptions](#SetMenuDialogOptions)
+* [SetColorDialogStartColor](#SetColorDialogStartColor)
+* [SetColorDialogDefaultColor](#SetColorDialogDefaultColor)
+* [SetInputDialogStartText](#SetInputDialogStartText)
+* [SetCursorPosition](#SetCursorPosition)
+* [SetInfoText](#SetInfoText)
+* [ForcePageReset](#ForcePageReset)
+* [LoadCustomContent](#LoadCustomContent)
+* [UnloadCustomContent](#UnloadCustomContent)
+* [ShowMessage](#ShowMessage)
+* [GetVersion](#GetVersion)
+* [SaveData](#SaveData)
+* [LoadData](#LoadData)
 
 ## Properties
 #### <a id="DEBUG_FLAG_E"></a> `int property DEBUG_FLAG_E = 0x00 autoreadonly`
@@ -136,6 +201,171 @@ Get the current quickhotkey for the mcm
 **Set:**
 Set the new quickhotkey for the mcm
 ***
+#### <a id="PageName"></a> `string property PageName`
+Get the current page name assigned to the module.
+
+
+**Get:**
+Get the current page name assigned to the module
+
+**Set:**
+!!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
+***
+#### <a id="PageOrder"></a> `int property PageOrder`
+Get the current display order of the module's page name.
+
+
+**Get:**
+Get the current display order of the module's page name
+
+**Set:**
+!!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
+***
+#### <a id="OPTION_FLAG_NONE"></a> `int property OPTION_FLAG_NONE = 0x00 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OPTION_FLAG_DISABLED"></a> `int property OPTION_FLAG_DISABLED = 0x01 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OPTION_FLAG_HIDDEN	"></a> `int property OPTION_FLAG_HIDDEN	 = 0x02 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OPTION_FLAG_WITH_UNMAP	="></a> `int property OPTION_FLAG_WITH_UNMAP	= 0x04 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="LEFT_TO_RIGHT"></a> `int property LEFT_TO_RIGHT = 1 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="TOP_TO_BOTTOM"></a> `int property TOP_TO_BOTTOM = 2 autoReadonly`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="CurrentVersion"></a> `int property CurrentVersion hidden`
+NL_MCM's page based version of CurrentVersion. \
+See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
+
+
+**Get:**
+Refer to the SkyUI API
+***
+
+## Events
+#### <a id="OnVersionUpdate"></a> `event OnVersionUpdate(int new_version)`
+- OVERRIDE - \
+NL_MCM's page based version of OnVersionUpdate(). \
+See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
+
+**Params:**
+* new_version - Refer to the SkyUI API
+***
+#### <a id="OnGameReload"></a> `event OnGameReload()`
+- OVERRIDE - \
+NL_MCM's page based version of OnGameReload. \
+Does not require you to call parent.OnGameReload() as with SkyUI. \
+See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
+***
+#### <a id="OnConfigClose"></a> `event OnConfigClose()`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OnPageInit"></a> `event OnPageInit()`
+- OVERRIDE - \
+NL_MCM's page based version of OnConfigInit. \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OnPageDraw"></a> `event OnPageDraw()`
+- OVERRIDE - \
+NL_MCM's page based version of OnPageReset. \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="OnDefaultST"></a> `event OnDefaultST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnHighlightST"></a> `event OnHighlightST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnSelectST"></a> `event OnSelectST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnSliderOpenST"></a> `event OnSliderOpenST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnMenuOpenST"></a> `event OnMenuOpenST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnColorOpenST"></a> `event OnColorOpenST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnSliderAcceptST"></a> `event OnSliderAcceptST(string state_id, float f)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+* f - Refer to the SkyUI API
+***
+#### <a id="OnMenuAcceptST"></a> `event OnMenuAcceptST(string state_id, int i)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+* i - Refer to the SkyUI API
+***
+#### <a id="OnColorAcceptST"></a> `event OnColorAcceptST(string state_id, int col)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+* col - Refer to the SkyUI API
+***
+#### <a id="OnInputOpenST"></a> `event OnInputOpenST(string state_id)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+***
+#### <a id="OnInputAcceptST"></a> `event OnInputAcceptST(string state_id, string str)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+* str - Refer to the SkyUI API
+***
+#### <a id="OnKeyMapChangeST"></a> `event OnKeyMapChangeST(string state_id, int keyCode)`
+- OVERRIDE - \
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* state_id - The nl_mcm advanced state id. Ignore this variable if you are not using advanced states
+* keycode - Refer to the SkyUI API
+***
 
 ## Functions
 #### <a id="DEBUG_MSG"></a> `string function DEBUG_MSG(string msg = "", int flag = 0x01)`
@@ -170,7 +400,7 @@ Rename the module's page name in the attached mcm.
 **Return:**
 The error code
 ***
-#### <a id="GetModule"></a> `nl_mcm_module function GetModule(string page_name)`
+#### <a id="GetOtherModule"></a> `nl_mcm_module function GetOtherModule(string page_name)`
 Get another module/page from the attached mcm.
 
 **Return:**
@@ -400,4 +630,278 @@ Delete a given preset from the settings folder.
 
 **Params:**
 * preset_path - The path to the preset to delete
+***
+#### <a id="SetCursorFillMode"></a> `function SetCursorFillMode(int a_fillMode)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_fillMode - Refer to the SkyUI API
+***
+#### <a id="AddHeaderOption"></a> `int function AddHeaderOption(string a_text, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_text - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+
+**Return:**
+Refer to the SkyUI API
+***
+#### <a id="AddEmptyOption"></a> `int function AddEmptyOption()`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Return:**
+Refer to the SkyUI API
+***
+#### <a id="AddTextOptionST"></a> `function AddTextOptionST(string a_stateName, string a_text, string a_value, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_value - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddToggleOptionST"></a> `function AddToggleOptionST(string a_stateName, string a_text, bool a_checked, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_checked - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddSliderOptionST"></a> `function AddSliderOptionST(string a_stateName, string a_text, float a_value, string a_formatString = "{0}", int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_value - Refer to the SkyUI API
+* a_formatString - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddMenuOptionST"></a> `function AddMenuOptionST(string a_stateName, string a_text, string a_value, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_value - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddColorOptionST"></a> `function AddColorOptionST(string a_stateName, string a_text, int a_color, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_color - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddKeyMapOptionST"></a> `function AddKeyMapOptionST(string a_stateName, string a_text, int a_keyCode, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_keyCode - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="AddInputOptionST"></a> `function AddInputOptionST(string a_stateName, string a_text, string a_value, int a_flags = 0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_stateName - Refer to the SkyUI API
+* a_text - Refer to the SkyUI API
+* a_value - Refer to the SkyUI API
+* a_flags - Refer to the SkyUI API
+***
+#### <a id="SetOptionFlagsST"></a> `function SetOptionFlagsST(int a_flags, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_flags - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetTextOptionValueST"></a> `function SetTextOptionValueST(string a_value, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetToggleOptionValueST"></a> `function SetToggleOptionValueST(bool a_checked, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_checked - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetSliderOptionValueST"></a> `function SetSliderOptionValueST(float a_value, string a_formatString = "{0}", bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+* a_formatString - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetMenuOptionValueST"></a> `function SetMenuOptionValueST(string a_value, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetColorOptionValueST"></a> `function SetColorOptionValueST(int a_color, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_color - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetKeyMapOptionValueST"></a> `function SetKeyMapOptionValueST(int a_keyCode, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_keyCode - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetInputOptionValueST"></a> `function SetInputOptionValueST(string a_value, bool a_noUpdate = false, string a_stateName = "")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+* a_noUpdate - Refer to the SkyUI API
+* a_stateName - Refer to the SkyUI API
+***
+#### <a id="SetSliderDialogStartValue"></a> `function SetSliderDialogStartValue(float a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetSliderDialogDefaultValue"></a> `function SetSliderDialogDefaultValue(float a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetSliderDialogRange"></a> `function SetSliderDialogRange(float a_minValue, float a_maxValue)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_minValue - Refer to the SkyUI API
+* a_maxValue - Refer to the SkyUI API
+***
+#### <a id="SetSliderDialogInterval"></a> `function SetSliderDialogInterval(float a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetMenuDialogStartIndex"></a> `function SetMenuDialogStartIndex(int a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetMenuDialogDefaultIndex"></a> `function SetMenuDialogDefaultIndex(int a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetMenuDialogOptions"></a> `function SetMenuDialogOptions(string[] a_options)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_options - Refer to the SkyUI API
+***
+#### <a id="SetColorDialogStartColor"></a> `function SetColorDialogStartColor(int a_color)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_color - Refer to the SkyUI API
+***
+#### <a id="SetColorDialogDefaultColor"></a> `function SetColorDialogDefaultColor(int a_color)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_color - Refer to the SkyUI API
+***
+#### <a id="SetInputDialogStartText"></a> `function SetInputDialogStartText(string a_value)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_value - Refer to the SkyUI API
+***
+#### <a id="SetCursorPosition"></a> `function SetCursorPosition(int a_position)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_position - Refer to the SkyUI API
+***
+#### <a id="SetInfoText"></a> `function SetInfoText(string a_text)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_text - Refer to the SkyUI API
+***
+#### <a id="ForcePageReset"></a> `function ForcePageReset()`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="LoadCustomContent"></a> `function LoadCustomContent(string a_source, float a_x = 0.0, float a_y = 0.0)`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_source - Refer to the SkyUI API
+* a_x - Refer to the SkyUI API
+* a_y - Refer to the SkyUI API
+***
+#### <a id="UnloadCustomContent"></a> `function UnloadCustomContent()`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+***
+#### <a id="ShowMessage"></a> `bool function ShowMessage(string a_message, bool a_withCancel = true, string a_acceptLabel = "$Accept", string a_cancelLabel = "$Cancel")`
+See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
+
+**Params:**
+* a_message - Refer to the SkyUI API
+* a_withCancel - Refer to the SkyUI API
+* a_acceptLabel - Refer to the SkyUI API
+* a_cancelLabel - Refer to the SkyUI API
+
+**Return:**
+Refer to the SkyUI API
+***
+#### <a id="GetVersion"></a> `int function GetVersion()`
+- OVERRIDE - \
+NL_MCM's page based version of GetVersion(). \
+See the original [SkyUI Advanced Features](https://github.com/schlangster/skyui/wiki/MCM-Advanced-Features).
+
+**Return:**
+Refer to the SkyUI API
+***
+#### <a id="SaveData"></a> `int function SaveData()`
+- OVERRIDE - \
+Requires JContainers to function. \
+Function to save the page's/module's data to a MCM preset. Use jContainers to create a object type of your choice and store the data in it.
+
+**Return:**
+Your jContainer object id
+***
+#### <a id="LoadData"></a> `function LoadData(int jObj)`
+- OVERRIDE - \
+Requires JContainers to function. \
+Function to load the page's/module's data from a MCM preset. Use jContainers to load the object data you previously stored in SaveData().
+
+**Params:**
+* jObj - The jContainer object id returned from loading the preset data
 ***
