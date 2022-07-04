@@ -25,8 +25,9 @@ Only STATE api functions are supported as part of the new api.
 * [IsModuleRegistered](#IsModuleRegistered)
 * [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
-* [PageName](#PageName)
-* [PageOrder](#PageOrder)
+* [CurrentPageName](#CurrentPageName)
+* [CurrentPageOrder](#CurrentPageOrder)
+* [CurrentFont](#CurrentFont)
 * [OPTION_FLAG_NONE](#OPTION_FLAG_NONE)
 * [OPTION_FLAG_DISABLED](#OPTION_FLAG_DISABLED)
 * [OPTION_FLAG_HIDDEN](#OPTION_FLAG_HIDDEN)
@@ -68,7 +69,6 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_WARNING](#FONT_WARNING)
 * [FONT_INFO](#FONT_INFO)
 * [FONT_CUSTOM](#FONT_CUSTOM)
-* [GetCurrentFont](#GetCurrentFont)
 * [GetMCMID](#GetMCMID)
 * [GetCommonStore](#GetCommonStore)
 * [SetCommonStore](#SetCommonStore)
@@ -201,7 +201,7 @@ Get the current quickhotkey for the mcm
 **Set:**
 Set the new quickhotkey for the mcm
 ***
-#### <a id="PageName"></a> `string property PageName`
+#### <a id="CurrentPageName"></a> `string property CurrentPageName`
 Get the current page name assigned to the module.
 
 
@@ -211,7 +211,7 @@ Get the current page name assigned to the module
 **Set:**
 !!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
 ***
-#### <a id="PageOrder"></a> `int property PageOrder`
+#### <a id="CurrentPageOrder"></a> `int property CurrentPageOrder`
 Get the current display order of the module's page name.
 
 
@@ -220,6 +220,13 @@ Get the current display order of the module's page name
 
 **Set:**
 !!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
+***
+#### <a id="CurrentFont"></a> `int property CurrentFont hidden`
+Useful to check for the current font.
+
+
+**Get:**
+Get the current font
 ***
 #### <a id="OPTION_FLAG_NONE"></a> `int property OPTION_FLAG_NONE = 0x00 autoReadonly`
 See the original [SkyUI API](https://github.com/schlangster/skyui/wiki/MCM-API-Reference).
@@ -467,12 +474,6 @@ Does not switch automatically depending on the installed UI skin.
 **Params:**
 * text - The string to wrap in color
 * color - The color code, RGB format (#FFFFFF)
-***
-#### <a id="GetCurrentFont"></a> `int function GetCurrentFont()`
-Getter for the current font.
-
-**Return:**
-Current font
 ***
 #### <a id="GetMCMID"></a> `int function GetMCMID()`
 Getter for the mcm's mod id. \
