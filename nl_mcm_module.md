@@ -25,8 +25,8 @@ Only STATE api functions are supported as part of the new api.
 * [IsModuleRegistered](#IsModuleRegistered)
 * [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
-* [CurrentPageName](#CurrentPageName)
-* [CurrentPageOrder](#CurrentPageOrder)
+* [PageName](#PageName)
+* [PageOrder](#PageOrder)
 * [CurrentFont](#CurrentFont)
 * [OPTION_FLAG_NONE](#OPTION_FLAG_NONE)
 * [OPTION_FLAG_DISABLED](#OPTION_FLAG_DISABLED)
@@ -201,7 +201,7 @@ Get the current quickhotkey for the mcm
 **Set:**
 Set the new quickhotkey for the mcm
 ***
-#### <a id="CurrentPageName"></a> `string property CurrentPageName`
+#### <a id="PageName"></a> `string property PageName`
 Get the current page name assigned to the module.
 
 
@@ -211,7 +211,7 @@ Get the current page name assigned to the module
 **Set:**
 !!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
 ***
-#### <a id="CurrentPageOrder"></a> `int property CurrentPageOrder`
+#### <a id="PageOrder"></a> `int property PageOrder`
 Get the current display order of the module's page name.
 
 
