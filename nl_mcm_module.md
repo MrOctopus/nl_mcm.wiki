@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.1.1
+### Version: 1.1.2
 This documents the new API functions in nl_mcm. \
 For the original mcm Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -27,6 +27,7 @@ Only STATE api functions are supported as part of the new api.
 * [QuickHotkey](#QuickHotkey)
 * [PageName](#PageName)
 * [PageOrder](#PageOrder)
+* [CurrentMCMID](#CurrentMCMID)
 * [CurrentFont](#CurrentFont)
 * [OPTION_FLAG_NONE](#OPTION_FLAG_NONE)
 * [OPTION_FLAG_DISABLED](#OPTION_FLAG_DISABLED)
@@ -69,7 +70,6 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_WARNING](#FONT_WARNING)
 * [FONT_INFO](#FONT_INFO)
 * [FONT_CUSTOM](#FONT_CUSTOM)
-* [GetMCMID](#GetMCMID)
 * [GetCommonStore](#GetCommonStore)
 * [SetCommonStore](#SetCommonStore)
 * [SetModName](#SetModName)
@@ -220,6 +220,14 @@ Get the current display order of the module's page name
 
 **Set:**
 !!!!DO NOT SET THIS PROPERTY OUTSIDE OF THE CREATION KIT!!!!
+***
+#### <a id="CurrentMCMID"></a> `int property CurrentMCMID hidden`
+Useful to get the mcm's currently assigned mod id. \
+Note: Don't cache this, as it might change on gamereloads.
+
+
+**Get:**
+Mcm id
 ***
 #### <a id="CurrentFont"></a> `int property CurrentFont hidden`
 Useful to check for the current font.
@@ -474,13 +482,6 @@ Does not switch automatically depending on the installed UI skin.
 **Params:**
 * text - The string to wrap in color
 * color - The color code, RGB format (#FFFFFF)
-***
-#### <a id="GetMCMID"></a> `int function GetMCMID()`
-Getter for the mcm's mod id. \
-Note: Don't cache this, as it might change on gamereloads.
-
-**Return:**
-Mcm id
 ***
 #### <a id="GetCommonStore"></a> `string function GetCommonStore(bool lock)`
 Get the shared common store string. \
