@@ -1,7 +1,7 @@
 # Documentation (nl_mcm_module)
 
 ### Author: NeverLost
-### Version: 1.1.2
+### Version: 1.1.3
 This documents the new API functions in nl_mcm. \
 For the original mcm Api, see [link](https://github.com/schlangster/skyui/wiki/MCM-API-Reference). \
 Only STATE api functions are supported as part of the new api.
@@ -22,6 +22,7 @@ Only STATE api functions are supported as part of the new api.
 * [FONT_TYPE_DEFAULT](#FONT_TYPE_DEFAULT)
 * [FONT_TYPE_PAPER](#FONT_TYPE_PAPER)
 * [UNSAFE_RAW_MCM](#UNSAFE_RAW_MCM)
+* [IsMCMInitialized](#IsMCMInitialized)
 * [IsModuleRegistered](#IsModuleRegistered)
 * [PlayerUpdatedOptions](#PlayerUpdatedOptions)
 * [QuickHotkey](#QuickHotkey)
@@ -175,6 +176,13 @@ Note: You can speed up your script by using this, but you better know what you a
 
 **Get:**
 The nl_mcm script
+***
+#### <a id="IsMCMInitialized"></a> `bool property IsMCMInitialized hidden`
+Check if the mcm has actually finished initializing.
+
+
+**Get:**
+Get the initialized status of the mcm
 ***
 #### <a id="IsModuleRegistered"></a> `bool property IsModuleRegistered hidden`
 Check if the module is registered to a mcm.
